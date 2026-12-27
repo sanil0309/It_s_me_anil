@@ -82,7 +82,7 @@ export function Hero() {
 
       <div className="shell pointer-events-none relative z-10 pb-14 pt-2 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-12 lg:pt-24 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
         <div className="lg:max-w-[29rem] xl:max-w-[32rem]">
-          <h1 className="font-display text-[clamp(5rem,23vw,8rem)] font-bold leading-[0.82] tracking-[-0.045em] lg:text-[clamp(7rem,12.5vw,12rem)]">
+          <h1 className="whitespace-nowrap font-display text-[clamp(4.5rem,22vw,8rem)] font-bold leading-[0.82] tracking-[-0.045em] lg:text-[clamp(6rem,9.5vw,9.5rem)]">
             <span className="sr-only">{site.name}</span>
             <span aria-hidden="true">
               {[...site.name.toUpperCase()].map((letter, i) => (
