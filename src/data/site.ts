@@ -12,12 +12,12 @@ export const site = {
   profileImage: "/profile.png",
   resume: "/resume.pdf" as string | null,
   links: {
-    /** Example: "https://github.com/sanil0309" */
-    github: null as string | null,
-    /** Example: "https://www.linkedin.com/in/s-anil-99b7a0431" */
-    linkedin: null as string | null,
-    /** Example: "sanil863980@gmail.com" */
-    email: null as string | null,
+    /** Example:  */
+    github: "https://github.com/sanil0309" as string | null,
+    /** Example:  */
+    linkedin: "https://www.linkedin.com/in/s-anil-99b7a0431" as string | null,
+    /** Example:  */
+    email: "sanil863980@gmail.com" as string | null,
   },
 };
 
