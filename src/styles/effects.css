@@ -1,0 +1,85 @@
+/* Loader ------------------------------------------------------------- */
+.loader {
+  position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+  background: var(--color-abyss);
+  /* Safety net: clears itself even if JavaScript never runs. */
+  animation: loader-out 0.5s 4.5s forwards;
+}
+.loader[data-done="true"] { animation: loader-out 0.5s forwards; }
+.loader-key {
+  display: grid; place-items: center; width: clamp(3.4rem, 16vw, 5rem); aspect-ratio: 1;
+  border-radius: 14px; font: 600 clamp(1.5rem, 7vw, 2.2rem) var(--font-display); color: var(--color-mist);
+  background: #1a2658; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 0 #0b1230;
+  animation: loader-key 1.5s calc(var(--i) * 0.16s) infinite;
+}
+@keyframes loader-key {
+  0%, 30%, 100% { transform: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), 0 8px 0 #0b1230; }
+  12% { transform: translateY(7px); background: #2563f0; color: #fff; box-shadow: 0 1px 0 #123a9c, 0 0 40px rgb(88 225 255 / 0.55); }
+}
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+
+/* Hero --------------------------------------------------------------- */
+.hero-bg {
+  background:
+    radial-gradient(48rem 34rem at 74% 44%, rgb(46 98 255 / 0.3), transparent 70%),
+    radial-gradient(36rem 26rem at 96% 62%, rgb(140 100 255 / 0.2), transparent 70%),
+    linear-gradient(#070c22, #0a1130 70%, #070c22);
+}
+.hero-letter { display: inline-block; animation: letter-press 0.7s calc(0.15s + var(--i) * 0.09s) cubic-bezier(0.2, 1.6, 0.4, 1) backwards; }
+@keyframes letter-press { from { transform: translateY(-0.28em); } }
+canvas { touch-action: pan-y !important; }
+
+/* Skill keys ---------------------------------------------------------- */
+.skill-key { flex-direction: column; width: 100%; min-height: 0; aspect-ratio: 1; padding: 0.5rem; border-radius: 18px; }
+.skill-key svg { transition: transform 0.25s, filter 0.25s; color: var(--accent); }
+.skill-key:hover svg, .skill-key[data-pressed="true"] svg { transform: scale(1.12); filter: drop-shadow(0 0 14px var(--accent)); }
+.skill-key[data-pressed="true"] { --cap: #24347a; box-shadow: inset 0 0 0 1.5px var(--accent), 0 1px 0 var(--side), 0 0 34px color-mix(in oklab, var(--accent), transparent 70%); }
+
+/* Skill effects: one small demonstration per technology ---------------- */
+.fx { width: 100%; height: auto; overflow: visible; font: 500 13px var(--font-code); }
+.fx text { fill: var(--color-ice); }
+.fx .soft { fill: var(--color-mist); }
+.fx .box { fill: rgb(88 130 255 / 0.12); stroke: #5a70c0; stroke-width: 1.5; }
+.fx .lit { stroke: var(--accent); fill: color-mix(in oklab, var(--accent), transparent 82%); stroke-width: 2; }
+.fx .acc { fill: var(--accent); }
+.fx .wire { fill: none; stroke: #5a70c0; stroke-width: 2.5; }
+.fx .wire-acc { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; }
+
+.fx-hop { animation: fx-hop 5s infinite cubic-bezier(0.6, 0, 0.2, 1); }
+@keyframes fx-hop { 0%, 14% { transform: none; } 20%, 34% { transform: translateX(60px); } 40%, 54% { transform: translateX(120px); } 60%, 74% { transform: translateX(180px); } 80%, 94% { transform: translateX(240px); } }
+.fx-pop { animation: fx-pop 4s calc(var(--i) * 0.35s) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes fx-pop { 0%, 8% { opacity: 0; transform: scale(0.6); } 20%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.fx-draw { stroke-dasharray: 1; animation: fx-draw 4s calc(var(--i, 0) * 0.35s) infinite; }
+@keyframes fx-draw { 0% { stroke-dashoffset: 1; } 35%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.fx-send { animation: fx-send 2.4s calc(var(--i, 0) * 0.3s) infinite cubic-bezier(0.5, 0, 0.3, 1); }
+@keyframes fx-send { 0% { transform: none; opacity: 0; } 15% { opacity: 1; } 80% { transform: translate(var(--dx), var(--dy)); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.fx-style { animation: fx-style 5s calc(var(--i) * 0.12s) infinite alternate ease-in-out; }
+@keyframes fx-style { 0%, 20% { transform: none; rx: 2px; fill: #33407a; } 60%, 100% { transform: translate(var(--dx), var(--dy)); rx: 20px; fill: var(--c); } }
+.fx-ripple { transform-box: fill-box; transform-origin: center; animation: fx-ripple 2.4s calc(var(--i, 0) * 0.25s) infinite; }
+@keyframes fx-ripple { 0%, 20% { transform: scale(0.2); opacity: 0; } 30% { opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+.fx-type { animation: fx-type 4s infinite steps(10); }
+@keyframes fx-type { 0%, 10% { transform: none; } 60%, 100% { transform: translateX(110px); } }
+.fx-suggest { animation: fx-suggest 4s infinite; }
+@keyframes fx-suggest { 0%, 35% { opacity: 0; } 42%, 94% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Project cards --------------------------------------------------------- */
+.tilt { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; transform-style: preserve-3d; }
+.tilt-glow { background: radial-gradient(26rem circle at var(--mx, 50%) var(--my, 0%), rgb(88 225 255 / 0.16), transparent 65%); opacity: 0; transition: opacity 0.3s; }
+.group:hover .tilt-glow { opacity: 1; }
+.art { width: 100%; height: 100%; display: block; }
+.art g, .art rect, .art circle, .art path { transform-box: fill-box; transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s, fill 0.4s; }
+.group:hover .art .a-up, .group:focus-within .art .a-up { transform: translateY(-10px); }
+.group:hover .art .a-left, .group:focus-within .art .a-left { transform: translateX(-14px); }
+.group:hover .art .a-right, .group:focus-within .art .a-right { transform: translateX(14px); }
+.art .a-grow { transform-origin: left center; transform: scaleX(0.55); }
+.group:hover .art .a-grow, .group:focus-within .art .a-grow { transform: none; }
+.art .a-show { opacity: 0; }
+.group:hover .art .a-show, .group:focus-within .art .a-show { opacity: 1; }
+@media (hover: none) { .art .a-grow { transform: none; } .art .a-show { opacity: 1; } }
+
+/* Profile frame ----------------------------------------------------------- */
+.frame-float { animation: frame-float 7s ease-in-out infinite; }
+@keyframes frame-float { 50% { translate: 0 -12px; } }
+
+/* The scene melts into the page instead of ending in an edge. */
+.hero-stage { mask-image: linear-gradient(#000 84%, transparent); }
