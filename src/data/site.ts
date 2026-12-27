@@ -3,7 +3,7 @@
  * A value of `null` shows a clearly marked placeholder on the site.
  */
 export const site = {
-  name: "S_Anil",
+  name: "S.Anil",
   degree: "B.Tech Computer Science & Engineering Student",
   roles: "Aspiring Software Developer | Web Developer | Tech Enthusiast",
   tagline: "Building skills, creating projects, and exploring technology.",
