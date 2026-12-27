@@ -3,7 +3,7 @@
  * A value of `null` shows a clearly marked placeholder on the site.
  */
 export const site = {
-  name: "Anil",
+  name: "S Anil",
   degree: "B.Tech Computer Science & Engineering Student",
   roles: "Aspiring Software Developer | Web Developer | Tech Enthusiast",
   tagline: "Building skills, creating projects, and exploring technology.",
@@ -12,11 +12,11 @@ export const site = {
   profileImage: "/profile.png",
   resume: "/resume.pdf" as string | null,
   links: {
-    /** Example: "https://github.com/your-username" */
+    /** Example: "https://github.com/sanil0309" */
     github: null as string | null,
-    /** Example: "https://www.linkedin.com/in/your-profile" */
+    /** Example: "https://www.linkedin.com/in/s-anil-99b7a0431" */
     linkedin: null as string | null,
-    /** Example: "you@example.com" */
+    /** Example: "sanil863980@gmail.com" */
     email: null as string | null,
   },
 };
